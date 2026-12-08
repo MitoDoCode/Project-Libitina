@@ -1,4 +1,4 @@
-# Libi: study companion (terminal prototype)
+# Libi: study companion (proof of concept/for SmartLearn: An Adaptive Study Planner Using Spaced Repetition, Thompson Sampling And Genetic Algorithm for Optimized Learning Retention)
 
 Libi is an AI study companion that chats in text and speaks her replies. She runs locally with Ollama (LLM) and Kokoro (voice).
 
