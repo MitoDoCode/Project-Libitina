@@ -80,7 +80,6 @@ def learn(memory, new_messages):
         fact = line.removeprefix("- ").strip()
         if line.startswith("- ") and fact not in memory["facts"]:
             memory["facts"].append(fact)
-    memory["facts"] = memory["facts"][-40:]
     save_memory(memory)
 
 
@@ -90,7 +89,7 @@ def self_report(memory):
         "This is read-only, so never claim you changed anything.\n"
         f"Model: {MODEL}\nPersona: {PERSONA.read_text(encoding='utf-8')}\n"
         f"Filters: {FILTERS.read_text(encoding='utf-8')}\n"
-        f"Saved facts: {memory['facts']}"
+        f"Saved facts: {memory['facts'][-30:]}"
     )
 
 
@@ -117,6 +116,13 @@ def find_passages(question, limit=6000):
         if wanted & keywords(part) and len(found) + len(part) <= limit:
             found += part + "\n\n"
     return found
+
+
+def pick_facts(facts, message):
+    """First few facts, ones matching the message, and the newest ones."""
+    wanted = keywords(message)
+    matches = [f for f in facts if wanted & keywords(f)][-15:]
+    return list(dict.fromkeys(facts[:5] + matches + facts[-15:]))
 
 
 def main():
@@ -150,7 +156,7 @@ def main():
             speak(answer)
             continue
         message = {"role": "user", "content": user}
-        prompt = system_prompt(memory["facts"])
+        prompt = system_prompt(pick_facts(memory["facts"], user))
         if memory.get("aware"):
             prompt += self_report(memory)
         messages = [{"role": "system", "content": prompt}]
