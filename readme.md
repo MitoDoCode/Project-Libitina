@@ -6,7 +6,7 @@ Libi is an AI study companion that chats in text and speaks her replies. She run
 
 - **Chat with voice:** you type, she replies in text and speaks in English.
 - **Personality:** traits, mood, speaking style, interaction and example replies are set in `persona.json`.
-- **Memory:** chats are saved in `memory.json`, and the last 10 exchanges are sent back to her. Typing `exit` also saves lasting facts about you (up to 40).
+- **Memory:** chats are saved in `memory.json`, and the last 10 exchanges are sent back to her. Typing `exit` also saves lasting facts about you.
 - **Topic filters:** topics and replies are set in `filters.json`.
 - **Crisis phrases:** certain mentions of suicide or self-harm get hotline details. This is a basic keyword check, not a safety system.
 - **Aware mode (`/aware`):** she can describe her model, persona, filters and saved facts. Read-only. It is not real self-awareness.
