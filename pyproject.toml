@@ -1,0 +1,9 @@
+[project]
+name = "project-libitina"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "kokoro-onnx>=0.6.1",
+    "ollama>=0.6.5",
+    "sounddevice>=0.5.6",
+]
